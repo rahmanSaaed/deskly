@@ -45,3 +45,16 @@ In development the web app calls `/api/...` and Vite forwards it to the API, so 
 | `pnpm format`    | Formats the code with Prettier         |
 
 CI runs format check, lint, typecheck, tests and build on every pull request.
+
+## Branches and releases
+
+| Branch      | Environment | Gets code from              |
+| ----------- | ----------- | --------------------------- |
+| `feature/*` | PR preview  | your work                   |
+| `develop`   | dev         | feature PRs                 |
+| `qa`        | staging     | a release PR from `develop` |
+| `main`      | production  | a release PR from `qa`      |
+
+- Every change goes through a pull request; `develop`, `qa` and `main` are protected.
+- A pull request can only be merged when CI passes.
+- Name branches by type and issue: `feature/7-storefront`, `fix/23-cart-total`, `chore/1-monorepo-setup`.
