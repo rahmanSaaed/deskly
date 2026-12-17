@@ -1,0 +1,215 @@
+/* Glass surfaces */
+.ds-glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-lift);
+}
+
+.ds-glass--card {
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.ds-glass--panel {
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+}
+
+/* Button */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font: 500 13px/20px var(--font-sans);
+  cursor: pointer;
+  transition:
+    filter 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+
+.ds-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ds-btn--sm {
+  height: 30px;
+  padding: 0 var(--space-3);
+  font-size: 12px;
+}
+
+.ds-btn--primary {
+  color: var(--on-accent);
+  background: linear-gradient(180deg, var(--accent-top), var(--accent-bottom));
+  box-shadow: var(--shadow-accent);
+}
+
+.ds-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.ds-btn--secondary {
+  color: var(--text);
+  background: var(--glass-strong);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-lift);
+}
+
+.ds-btn--ghost {
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+.ds-btn--ghost:hover:not(:disabled) {
+  background: var(--glass-strong);
+  color: var(--text);
+}
+
+.ds-btn--danger {
+  color: var(--danger);
+  background: var(--glass-strong);
+  border-color: var(--glass-edge);
+}
+
+.ds-btn--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+/* Input */
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-label {
+  font: 500 13px/20px var(--font-sans);
+  color: var(--text);
+}
+
+.ds-input {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--glass-strong);
+  color: var(--text);
+  font: 400 14px/20px var(--font-sans);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.ds-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ds-input--error {
+  border-color: var(--danger);
+}
+
+.ds-help {
+  font: 400 12px/16px var(--font-sans);
+  color: var(--text-secondary);
+}
+
+.ds-help--error {
+  color: var(--danger);
+}
+
+/* Badge */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-full);
+  font: 500 11px/16px var(--font-sans);
+}
+
+.ds-badge--neutral {
+  background: var(--hairline);
+  color: var(--text-secondary);
+}
+
+.ds-badge--accent {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.ds-badge--success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.ds-badge--warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.ds-badge--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.ds-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Modal */
+.ds-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  background: var(--overlay-scrim);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.ds-modal {
+  width: min(400px, 100%);
+  padding: var(--space-6);
+  border-radius: var(--radius-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--glass-strong);
+}
+
+.ds-modal:focus {
+  outline: none;
+}
+
+.ds-modal__title {
+  margin: 0;
+  font: 600 17px/26px var(--font-sans);
+  color: var(--text);
+}
+
+.ds-modal__body {
+  font: 400 14px/22px var(--font-sans);
+  color: var(--text-secondary);
+}
+
+.ds-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
