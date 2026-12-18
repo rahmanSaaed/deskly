@@ -9,3 +9,7 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 *.log
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
