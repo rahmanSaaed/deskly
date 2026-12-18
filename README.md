@@ -7,6 +7,7 @@ Helpdesk and CRM for an online fashion store: a customer chat that answers from 
 - **Web:** React 19, Vite, TypeScript
 - **API:** Express 5, TypeScript, Zod
 - **Shared:** Zod schemas and types used by both
+- **Database and auth:** Supabase (Postgres with pgvector)
 - **Tooling:** pnpm workspaces, ESLint, Prettier, Vitest, GitHub Actions
 
 ## Project structure
@@ -17,6 +18,9 @@ apps/
   api/        Express API
 packages/
   shared/     Zod schemas and types shared by web and api
+supabase/
+  migrations/ Database changes, applied in order
+  seed.sql    Local sample data
 ```
 
 ## Getting started
@@ -33,6 +37,42 @@ pnpm dev
 
 In development the web app calls `/api/...` and Vite forwards it to the API, so there is no CORS setup to do locally.
 
+## Local database
+
+Each developer runs their own Supabase on their machine, so nobody breaks anyone else's data. Requirements: Docker Desktop running.
+
+```bash
+pnpm db:start      # starts Postgres, Auth and Studio in Docker
+pnpm db:status     # prints the local URL and keys
+```
+
+Copy `apps/api/.env.example` to `apps/api/.env` and `apps/web/.env.example` to `apps/web/.env`, then paste the values from `pnpm db:status`.
+
+- Studio (database UI): http://localhost:54323
+- Emails sent by Auth: http://localhost:54324
+
+### Changing the database
+
+Every change to tables goes in a migration, so everyone gets the same database:
+
+```bash
+pnpm db:migration add_products   # creates supabase/migrations/<time>_add_products.sql
+pnpm db:reset                    # rebuilds the local database from all migrations and seed.sql
+```
+
+Commit the migration with the code that uses it.
+
+### Environments
+
+| Environment | Database                       |
+| ----------- | ------------------------------ |
+| local       | Supabase in Docker, per person |
+| dev         | Supabase project `deskly-dev`  |
+| qa          | Supabase project `deskly-qa`   |
+| production  | Supabase project, added later  |
+
+Keys for the online projects live in the hosting settings, never in the repo.
+
 ## Scripts
 
 | Command          | What it does                           |
@@ -43,6 +83,9 @@ In development the web app calls `/api/...` and Vite forwards it to the API, so 
 | `pnpm test`      | Vitest in every package                |
 | `pnpm build`     | Production builds of web and API       |
 | `pnpm format`    | Formats the code with Prettier         |
+| `pnpm db:start`  | Starts the local database              |
+| `pnpm db:stop`   | Stops the local database               |
+| `pnpm db:reset`  | Rebuilds it from migrations and seed   |
 
 CI runs format check, lint, typecheck, tests and build on every pull request.
 
