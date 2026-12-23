@@ -51,6 +51,16 @@ Copy `apps/api/.env.example` to `apps/api/.env` and `apps/web/.env.example` to `
 - Studio (database UI): http://localhost:54323
 - Emails sent by Auth: http://localhost:54324
 
+### Demo users
+
+`pnpm db:reset` creates one user per role. The password for all three is `password123` (local only).
+
+| Email                  | Role     |
+| ---------------------- | -------- |
+| `customer@deskly.test` | customer |
+| `agent@deskly.test`    | agent    |
+| `admin@deskly.test`    | admin    |
+
 ### Changing the database
 
 Every change to tables goes in a migration, so everyone gets the same database:
@@ -61,6 +71,10 @@ pnpm db:reset                    # rebuilds the local database from all migratio
 ```
 
 Commit the migration with the code that uses it.
+
+### Database tests
+
+Row level security rules are tested with pgTAP in `supabase/tests/database`. Run them with `pnpm db:test` while the local database is running. CI runs them too.
 
 ### Environments
 
@@ -86,6 +100,7 @@ Keys for the online projects live in the hosting settings, never in the repo.
 | `pnpm db:start`  | Starts the local database              |
 | `pnpm db:stop`   | Stops the local database               |
 | `pnpm db:reset`  | Rebuilds it from migrations and seed   |
+| `pnpm db:test`   | Runs the database tests                |
 
 CI runs format check, lint, typecheck, tests and build on every pull request.
 
