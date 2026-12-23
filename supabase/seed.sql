@@ -1,0 +1,2 @@
+-- Local seed data. Runs after the migrations on `pnpm db:reset`.
+-- Catalog, demo users and sample tickets are added by later tasks.
