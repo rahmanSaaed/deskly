@@ -76,6 +76,8 @@ Commit the migration with the code that uses it.
 
 Row level security rules are tested with pgTAP in `supabase/tests/database`. Run them with `pnpm db:test` while the local database is running. CI runs them too.
 
+The full table design is in [docs/database.md](docs/database.md).
+
 ### Environments
 
 | Environment | Database                       |
