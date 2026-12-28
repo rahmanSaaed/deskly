@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(11);
+select plan(12);
 
 -- Users made inside this test; everything rolls back at the end.
 insert into auth.users (id, email, raw_user_meta_data) values
@@ -23,6 +23,12 @@ select is(
   (select full_name from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'),
   'Customer One',
   'Sign-up copies the full name'
+);
+
+select is(
+  (select is_active from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'),
+  true,
+  'New profiles start active'
 );
 
 -- Signed in as customer one
